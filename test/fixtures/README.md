@@ -1,0 +1,1 @@
+All binary fixtures in this folder are generated synthetic images (12×8 solid colors and rectangle); no user, client or third-party art. Generated with Pillow's ordinary PNG/JPEG/WebP encoders. Marker tests inject synthetic headers, not real EXIF/C2PA credentials. The files are solely for tests and are not valid provenance examples.
