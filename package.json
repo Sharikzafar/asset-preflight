@@ -1,0 +1,15 @@
+{
+  "name": "asset-preflight-local",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Offline creator and developer image-asset QA",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "scan": "node cli.js",
+    "build": "node build.js"
+  },
+  "license": "MIT"
+}

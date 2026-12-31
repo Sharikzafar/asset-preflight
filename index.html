@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Asset Preflight — Local image QA</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="mast">
+  <div class="brand"><span class="brandmark" aria-hidden="true">✳</span><span>asset<span class="slash">/</span>preflight<span class="version">v0.1</span></span></div>
+  <div class="private"><span class="dot"></span>Local inspection · No uploads</div>
+</header>
+<main>
+  <section class="intro">
+    <div><p class="eyeline"><span></span> DELIVERY WORKBENCH / OPEN-SOURCE PREVIEW</p><h1>Check before<br>you hand off.</h1></div>
+    <p class="introcopy">Inspect an entire image batch against your delivery rules. Spot mismatched dimensions, oversized files, exact duplicates and metadata markers. Nothing leaves this device.</p>
+  </section>
+  <div class="workspace">
+    <aside class="panel rules" aria-labelledby="rules-title">
+      <div class="panel-head"><div><p class="step">01 / POLICY</p><h2 id="rules-title">Delivery rules</h2></div><button type="button" class="quiet" id="reset-rules">Reset</button></div>
+      <p class="muted">Set your own requirements. Leave minimums at zero to ignore them.</p>
+      <form id="rules-form">
+        <fieldset><legend>Minimum size <span>PX</span></legend><div class="pair">
+        <label>Width<input type="number" min="0" step="1" id="minWidth" value="0"></label>
+        <label>Height<input type="number" min="0" step="1" id="minHeight" value="0"></label></div></fieldset>
+        <fieldset><legend>Aspect ratio</legend><div class="pair"><label>Target<select id="ratio"><option value="any">Any</option><option>1:1</option><option>4:5</option><option>9:16</option><option>16:9</option><option value="custom">Custom</option></select></label><label>Tolerance (%)<input id="tolerance" type="number" min="0" max="100" step="0.1" value="1"></label></div>
+        <label id="custom-wrap" hidden>Custom ratio<input id="custom-ratio" type="text" placeholder="e.g. 3:2"></label></fieldset>
+        <fieldset><legend>File size limit <span>MiB</span></legend><label>Maximum (0 = no delivery limit)<input id="maxMiB" type="number" min="0" step=".1" value="0"></label></fieldset>
+        <fieldset><legend>Accepted formats</legend><div class="checks"><label><input type="checkbox" value="PNG" checked>PNG</label><label><input type="checkbox" value="JPEG" checked>JPG</label><label><input type="checkbox" value="WEBP" checked>WebP</label></div></fieldset>
+        <button class="apply" type="submit">Apply rules <span>↗</span></button>
+        <p role="alert" class="err" id="policy-error"></p>
+      </form>
+      <div class="scope"><strong>Read-only by design</strong><p>Checks encoded headers and explicit metadata markers; does not decode or certify image authenticity.</p></div>
+    </aside>
+    <section class="mainpane" aria-labelledby="batch-title">
+      <div class="panel batch">
+        <div class="panel-head"><div><p class="step">02 / INGEST</p><h2 id="batch-title">Asset batch</h2></div><button type="button" class="quiet" id="demo">Try synthetic demo</button></div>
+        <div class="drop" id="drop" aria-label="Drop PNG, JPG or WebP files here">
+          <div class="dropmark" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 16.5v2.7c0 1 .8 1.8 1.8 1.8h14.4c1 0 1.8-.8 1.8-1.8v-2.7M12 16V3M7 8l5-5 5 5"/></svg></div>
+          <div><strong>Drop your images here.</strong><p>PNG, JPEG and WebP · Up to 100 MiB each</p></div>
+          <div class="pick"><button id="choose-files" type="button">Choose files</button><button id="choose-folder" type="button" class="quiet">Choose folder</button></div>
+          <input type="file" id="files" multiple hidden><input type="file" id="folder" webkitdirectory multiple hidden>
+        </div>
+        <p id="scan-status" role="status" aria-live="polite">Ready for your first batch.</p>
+      </div>
+      <section class="metrics" aria-label="Batch results">
+        <div><p>Scanned files</p><strong id="metric-total">0</strong><span>Assets</span></div>
+        <div><p>Passed rules</p><strong id="metric-pass">0</strong><span class="green">Ready to review</span></div>
+        <div><p>Failed rules</p><strong id="metric-fail">0</strong><span class="red">Needs attention</span></div>
+        <div><p>Duplicate files</p><strong id="metric-dup">0</strong><span>Exact byte matches</span></div>
+      </section>
+      <div class="panel results">
+        <div class="panel-head"><div><p class="step">03 / REVIEW</p><h2>Inspection results</h2></div><div class="actions"><button id="export-json" type="button" disabled>JSON ↓</button><button id="export-csv" type="button" disabled>CSV ↓</button><button id="clear" class="quiet" type="button" disabled>Clear</button></div></div>
+        <div class="filters"><label for="filter">Show</label><select id="filter"><option value="all">All assets</option><option value="FAIL">Failed</option><option value="REVIEW">Review</option><option value="PASS">Passed</option><option value="duplicate">Duplicates</option></select><p id="summary">0 items</p></div>
+        <div class="table-wrap">
+          <table><thead><tr><th scope="col">File / format</th><th scope="col">Dimensions</th><th scope="col">Size</th><th scope="col">Result</th><th scope="col">Details</th></tr></thead><tbody id="rows"><tr><td colspan="5" class="empty">No assets yet. Add files or try the synthetic demo.</td></tr></tbody></table>
+        </div>
+        <p class="results-note">PASS means the inspected headers meet your chosen technical rules. Metadata markers are informational, not a verdict about AI generation or authenticity.</p>
+      </div>
+    </section>
+  </div>
+  <footer><span>Asset Preflight / 0.1.0</span><span>Original files untouched · Open-source preview · MIT</span></footer>
+</main>
+<script src="core.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>

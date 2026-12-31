@@ -1,0 +1,6 @@
+node_modules/
+dist/
+*.local.json
+report.json
+report.csv
+.DS_Store
