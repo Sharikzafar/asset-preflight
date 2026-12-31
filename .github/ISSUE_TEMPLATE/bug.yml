@@ -1,0 +1,20 @@
+name: Bug report
+description: Report reproducible local inspection behavior
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: Environment and tool version
+      description: Include OS, browser or Node version. Do not include private account information.
+    validations: {required: true}
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction
+      description: Use a synthetic or redistributable file, never a private client asset; include policy and sanitized output.
+    validations: {required: true}
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs observed behavior
+    validations: {required: true}

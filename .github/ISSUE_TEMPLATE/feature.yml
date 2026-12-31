@@ -1,0 +1,15 @@
+name: Feature request
+description: Share an actual creator or developer workflow
+body:
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Your workflow and existing friction
+      description: Describe the real use case without confidential files or personal information.
+    validations: {required: true}
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Proposed local check, policy or output
+      description: What would make the workflow measurably easier?
+    validations: {required: true}
