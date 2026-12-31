@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Asset Preflight — Local image QA</title>
+<style>[hidden]{display:none!important}
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--ink:#1c211d;--muted:#667068;--paper:#f2f3ed;--line:#d9ddd3;--accent:#d6f667;--dark:#18231c;--white:#fff;--red:#ad342b;--green:#245a3a}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-size:14px}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #598d08;outline-offset:3px}button{background:var(--dark);color:#fff;border:1px solid var(--dark);padding:10px 13px;border-radius:5px;font-weight:650}button:hover:not(:disabled){filter:brightness(1.12)}.quiet{color:#334437;background:transparent;border-color:transparent;text-decoration:underline;text-underline-offset:3px;padding:8px 3px;white-space:nowrap}.mast{height:74px;background:var(--dark);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100vw - 1400px)/2));gap:20px}.brand{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:800;letter-spacing:-.9px;white-space:nowrap}.brandmark{font-size:29px;color:var(--accent)}.slash{color:var(--accent)}.version{font-size:10px;letter-spacing:0;color:#a9b6a7;margin-left:9px;vertical-align:top}.private{font-size:12px;font-weight:650;color:#c8d4c7;display:flex;gap:8px;align-items:center}.dot{height:7px;width:7px;background:var(--accent);border-radius:100%}
+main{max-width:1440px;margin:auto;padding:35px 36px 0}.intro{display:flex;justify-content:space-between;align-items:flex-end;padding:8px 0 36px;gap:30px}.eyeline,.step{font:650 10px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.1em;color:#5b685c;margin:0 0 9px}.eyeline span{display:inline-block;width:18px;height:3px;background:#81a930;vertical-align:middle;margin-right:9px}.intro h1{font-size:clamp(46px,6vw,88px);letter-spacing:-.075em;line-height:.91;margin:0;font-weight:800}.introcopy{font-size:16px;color:#566157;line-height:1.6;max-width:375px;margin:0 0 3px}
+.workspace{display:grid;grid-template-columns:minmax(265px,310px) minmax(0,1fr);gap:19px;align-items:start}.panel{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 23px 17px}.panel-head h2{font-size:22px;line-height:1.2;margin:0;letter-spacing:-.06em}.rules{padding-bottom:20px}.rules>.muted{margin:0 23px 22px}.muted{color:var(--muted);font-size:12px;line-height:1.5}form{padding:0 23px}fieldset{border:0;padding:0;margin:0 0 20px}legend{font-size:13px;font-weight:750;margin-bottom:8px;padding:0;width:100%;display:flex;justify-content:space-between}legend span{font:10px monospace;color:var(--muted)}label{display:block;color:#5b665c;font-size:11px;line-height:1.4;font-weight:650}input[type=number],input[type=text],select{display:block;width:100%;height:39px;border:1px solid #cfd6cb;border-radius:5px;padding:7px 9px;margin-top:5px;background:#f9faf6;color:var(--ink)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:9px}.checks{display:flex;gap:14px;flex-wrap:wrap}.checks label{font-size:12px;color:var(--ink);display:flex;align-items:center;gap:5px}input[type=checkbox]{accent-color:#435b23;width:16px;height:16px}.apply{width:100%;display:flex;justify-content:space-between;background:var(--accent);color:var(--ink);border-color:#b4d74e}.err{color:var(--red);font-size:12px;margin:8px 0 0}.scope{background:#f6f7f1;border:1px solid #e0e4d9;border-radius:6px;padding:13px;margin:23px 23px 0;line-height:1.45}.scope p{font-size:12px;color:#5e685f;margin:5px 0 0}
+.mainpane{display:grid;gap:15px;min-width:0}.batch .drop{margin:0 23px;padding:26px 17px;display:flex;align-items:center;gap:14px;border:1px dashed #a2b596;background:#f8faf4;border-radius:6px;transition:background .16s ease}.drop.drag{background:#e1f4ae;outline:2px solid #8eb42e}.dropmark{display:grid;place-items:center;width:51px;height:51px;border-radius:6px;background:#e1e9d5;color:#40592a;flex:none}.drop strong{font-size:17px;letter-spacing:-.05em}.drop p{font-size:12px;color:var(--muted);margin:5px 0}.pick{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.pick button{white-space:nowrap}#scan-status{font-size:12px;color:var(--muted);min-height:17px;margin:12px 24px 19px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.metrics>div{min-width:0;background:var(--dark);padding:17px 15px 15px;border-radius:7px;color:#fff}.metrics p{font-size:12px;color:#c8d6c6;margin:0 0 13px}.metrics strong{display:block;font-size:37px;line-height:1;letter-spacing:-.08em;font-variant-numeric:tabular-nums}.metrics span{font-size:10px;display:block;margin-top:9px;color:#bbc9b8}.metrics span.green{color:var(--accent)}.metrics span.red{color:#ffc2b7}.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.actions button{font-size:11px;padding:8px}.filters{display:flex;align-items:center;gap:8px;padding:0 23px 15px}.filters select{width:auto;margin:0;height:32px;font-size:12px}.filters p{font-size:12px;color:var(--muted);margin-left:auto}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:12px;min-width:540px}th{padding:12px 13px;font-size:10px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em;background:#f6f7f2;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}th:first-child,td:first-child{padding-left:23px}td{padding:14px 13px;vertical-align:top;border-bottom:1px solid #eaede7;max-width:230px;overflow-wrap:anywhere}td strong{display:block;font-size:12px}.filemeta{display:block;color:var(--muted);font-size:10px;margin-top:3px}.status{display:inline-block;font-weight:750;font-size:10px;border-radius:3px;padding:4px 7px}.status.PASS{color:#235a37;background:#e0f1dc}.status.FAIL{color:#9d251b;background:#fbe2dd}.status.REVIEW{color:#6d4c03;background:#fff1c8}.dup{display:block;margin-top:4px;color:#595f26;font-size:10px}details summary{cursor:pointer;color:#345436;font-weight:650;white-space:nowrap}details ul{padding-left:14px;margin:8px 0;font-size:11px;line-height:1.45;min-width:150px}.empty{text-align:center;padding:38px 20px!important;color:var(--muted)}.results-note{margin:15px 23px 20px;color:var(--muted);font-size:11px;line-height:1.5}footer{display:flex;justify-content:space-between;gap:10px;padding:22px 0;font-size:11px;color:#69766a;border-top:1px solid #dde2d5;margin-top:25px}
+@media(max-width:850px){.workspace{grid-template-columns:1fr}.rules form{display:grid;grid-template-columns:1fr 1fr;gap:15px}.rules fieldset{margin:0}.rules .apply{grid-column:1/-1}.scope{display:none}.intro{align-items:flex-start;flex-direction:column;gap:16px}.introcopy{max-width:500px}.intro h1{font-size:63px}.batch .drop{flex-wrap:wrap}.pick{margin-left:0}.metrics{gap:8px}main{padding:26px 20px 0}.mast{padding:0 20px}}@media(max-width:500px){.mast{height:60px}.brand{font-size:18px;gap:6px}.private{font-size:10px}.version{display:none}.intro h1{font-size:53px}.rules form{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.actions{gap:4px}.panel-head{padding:18px 16px 13px}.panel-head h2{font-size:20px}.batch .drop{margin:0 16px}.results-note{margin-left:16px}.introcopy{font-size:14px}footer{flex-direction:column}.rules>.muted{margin-left:16px;margin-right:16px}form{padding:0 16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="brand"><span class="brandmark" aria-hidden="true">✳</span><span>asset<span class="slash">/</span>preflight<span class="version">v0.1</span></span></div>
+  <div class="private"><span class="dot"></span>Local inspection · No uploads</div>
+</header>
+<main>
+  <section class="intro">
+    <div><p class="eyeline"><span></span> DELIVERY WORKBENCH / OPEN-SOURCE PREVIEW</p><h1>Check before<br>you hand off.</h1></div>
+    <p class="introcopy">Inspect an entire image batch against your delivery rules. Spot mismatched dimensions, oversized files, exact duplicates and metadata markers. Nothing leaves this device.</p>
+  </section>
+  <div class="workspace">
+    <aside class="panel rules" aria-labelledby="rules-title">
+      <div class="panel-head"><div><p class="step">01 / POLICY</p><h2 id="rules-title">Delivery rules</h2></div><button type="button" class="quiet" id="reset-rules">Reset</button></div>
+      <p class="muted">Set your own requirements. Leave minimums at zero to ignore them.</p>
+      <form id="rules-form">
+        <fieldset><legend>Minimum size <span>PX</span></legend><div class="pair">
+        <label>Width<input type="number" min="0" step="1" id="minWidth" value="0"></label>
+        <label>Height<input type="number" min="0" step="1" id="minHeight" value="0"></label></div></fieldset>
+        <fieldset><legend>Aspect ratio</legend><div class="pair"><label>Target<select id="ratio"><option value="any">Any</option><option>1:1</option><option>4:5</option><option>9:16</option><option>16:9</option><option value="custom">Custom</option></select></label><label>Tolerance (%)<input id="tolerance" type="number" min="0" max="100" step="0.1" value="1"></label></div>
+        <label id="custom-wrap" hidden>Custom ratio<input id="custom-ratio" type="text" placeholder="e.g. 3:2"></label></fieldset>
+        <fieldset><legend>File size limit <span>MiB</span></legend><label>Maximum (0 = no delivery limit)<input id="maxMiB" type="number" min="0" step=".1" value="0"></label></fieldset>
+        <fieldset><legend>Accepted formats</legend><div class="checks"><label><input type="checkbox" value="PNG" checked>PNG</label><label><input type="checkbox" value="JPEG" checked>JPG</label><label><input type="checkbox" value="WEBP" checked>WebP</label></div></fieldset>
+        <button class="apply" type="submit">Apply rules <span>↗</span></button>
+        <p role="alert" class="err" id="policy-error"></p>
+      </form>
+      <div class="scope"><strong>Read-only by design</strong><p>Checks encoded headers and explicit metadata markers; does not decode or certify image authenticity.</p></div>
+    </aside>
+    <section class="mainpane" aria-labelledby="batch-title">
+      <div class="panel batch">
+        <div class="panel-head"><div><p class="step">02 / INGEST</p><h2 id="batch-title">Asset batch</h2></div><button type="button" class="quiet" id="demo">Try synthetic demo</button></div>
+        <div class="drop" id="drop" aria-label="Drop PNG, JPG or WebP files here">
+          <div class="dropmark" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 16.5v2.7c0 1 .8 1.8 1.8 1.8h14.4c1 0 1.8-.8 1.8-1.8v-2.7M12 16V3M7 8l5-5 5 5"/></svg></div>
+          <div><strong>Drop your images here.</strong><p>PNG, JPEG and WebP · Up to 100 MiB each</p></div>
+          <div class="pick"><button id="choose-files" type="button">Choose files</button><button id="choose-folder" type="button" class="quiet">Choose folder</button></div>
+          <input type="file" id="files" multiple hidden><input type="file" id="folder" webkitdirectory multiple hidden>
+        </div>
+        <p id="scan-status" role="status" aria-live="polite">Ready for your first batch.</p>
+      </div>
+      <section class="metrics" aria-label="Batch results">
+        <div><p>Scanned files</p><strong id="metric-total">0</strong><span>Assets</span></div>
+        <div><p>Passed rules</p><strong id="metric-pass">0</strong><span class="green">Ready to review</span></div>
+        <div><p>Failed rules</p><strong id="metric-fail">0</strong><span class="red">Needs attention</span></div>
+        <div><p>Duplicate files</p><strong id="metric-dup">0</strong><span>Exact byte matches</span></div>
+      </section>
+      <div class="panel results">
+        <div class="panel-head"><div><p class="step">03 / REVIEW</p><h2>Inspection results</h2></div><div class="actions"><button id="export-json" type="button" disabled>JSON ↓</button><button id="export-csv" type="button" disabled>CSV ↓</button><button id="clear" class="quiet" type="button" disabled>Clear</button></div></div>
+        <div class="filters"><label for="filter">Show</label><select id="filter"><option value="all">All assets</option><option value="FAIL">Failed</option><option value="REVIEW">Review</option><option value="PASS">Passed</option><option value="duplicate">Duplicates</option></select><p id="summary">0 items</p></div>
+        <div class="table-wrap">
+          <table><thead><tr><th scope="col">File / format</th><th scope="col">Dimensions</th><th scope="col">Size</th><th scope="col">Result</th><th scope="col">Details</th></tr></thead><tbody id="rows"><tr><td colspan="5" class="empty">No assets yet. Add files or try the synthetic demo.</td></tr></tbody></table>
+        </div>
+        <p class="results-note">PASS means the inspected headers meet your chosen technical rules. Metadata markers are informational, not a verdict about AI generation or authenticity.</p>
+      </div>
+    </section>
+  </div>
+  <footer><span>Asset Preflight / 0.1.0</span><span>Original files untouched · Open-source preview · MIT</span></footer>
+</main>
+<script>/* Asset Preflight v0.1 — original, local-only image inspection. */
+((root, factory) => {
+  const api = factory();
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+  else root.AssetPreflight = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, () => {
+  'use strict';
+  const VERSION = '0.1.0';
+  const MAX_BYTES = 100 * 1024 * 1024;
+  const FORMATS = ['PNG', 'JPEG', 'WEBP'];
+  const DEFAULTS = Object.freeze({minWidth:0,minHeight:0,maxMiB:0,ratio:'any',tolerance:1,formats:FORMATS});
+  const u16 = (v,o,l=false) => v.getUint16(o,l);
+  const u32 = (v,o,l=false) => v.getUint32(o,l);
+  const ascii = (b,o,n) => String.fromCharCode(...b.subarray(o,o+n));
+  const eq = (b,o,s) => o+s.length <= b.length && [...s].every((c,i) => b[o+i]===c.charCodeAt(0));
+  const contains = (b,o,n,s) => {
+    // Only scan explicit metadata blocks; no arbitrary pixel or file-wide heuristics.
+    const end = Math.min(o+n, b.length);
+    outer: for(let i=o;i+s.length<=end;i++) {
+      for(let j=0;j<s.length;j++) if(b[i+j]!==s.charCodeAt(j)) continue outer;
+      return true;
+    }
+    return false;
+  };
+  function parsePolicy(raw={}) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) throw Error('Policy must be an object');
+    for(const k of Object.keys(raw)) if(!Object.prototype.hasOwnProperty.call(DEFAULTS,k)) throw Error('Unknown policy key: '+k);
+    const p={...DEFAULTS,...raw};
+    for (const k of ['minWidth','minHeight','maxMiB','tolerance']) {
+      if (typeof p[k] !== 'number' || !Number.isFinite(p[k]) || p[k] < 0) throw Error(k+' must be a non-negative number');
+    }
+    if (!Number.isInteger(p.minWidth)||!Number.isInteger(p.minHeight)) throw Error('Dimension minimums must be integers');
+    if (p.tolerance>100) throw Error('Tolerance must be at most 100%');
+    if (typeof p.ratio !== 'string' || (p.ratio!=='any' && !/^\d+(?:\.\d+)?:\d+(?:\.\d+)?$/.test(p.ratio))) throw Error('Ratio must be any or W:H (e.g. 4:5)');
+    if(p.ratio!=='any' && !p.ratio.split(':').every(x=>Number(x)>0&&Number.isFinite(Number(x)))) throw Error('Ratio components must be positive');
+    if (!Array.isArray(p.formats)||p.formats.length===0||!p.formats.every(x=>FORMATS.includes(x))) throw Error('Select valid formats: PNG, JPEG, WEBP');
+    return {minWidth:p.minWidth,minHeight:p.minHeight,maxMiB:p.maxMiB,ratio:p.ratio,tolerance:p.tolerance,formats:[...new Set(p.formats)]};
+  }
+  function inspect(input,name='asset') {
+    const b = input instanceof Uint8Array ? input : new Uint8Array(input);
+    const v = new DataView(b.buffer,b.byteOffset,b.byteLength);
+    const r = {name:String(name),bytes:b.length,format:null,width:null,height:null,metadata:{exif:false,xmp:false,iptc:false,c2paContainer:false},signals:[],warnings:[],error:null};
+    const warn = s => { if(!r.warnings.includes(s)) r.warnings.push(s); };
+    const signal = (key,description) => {r.metadata[key]=true;if(!r.signals.includes(description)) r.signals.push(description);};
+    const dimensions = (w,h) => {if(!w||!h) throw Error('Zero or invalid encoded dimensions');r.width=w;r.height=h;};
+    if(b.length>MAX_BYTES) {r.error='File exceeds 100 MiB safety limit';return r;}
+    try {
+      if(b.length>=8 && [137,80,78,71,13,10,26,10].every((x,i)=>b[i]===x)) {
+        r.format='PNG'; let off=8, count=0,iend=false,idat=false;
+        while(off<b.length) {
+          if (off+12>b.length) throw Error('Truncated PNG chunk');
+          const n=u32(v,off);const kind=ascii(b,off+4,4);const d=off+8;
+          if(n>b.length-d-4) throw Error('PNG chunk exceeds file bounds');
+          if(count===0 && kind!=='IHDR') throw Error('PNG IHDR must be first');
+          if(kind==='IHDR'){if(count!==0||n!==13) throw Error('Invalid PNG IHDR');dimensions(u32(v,d),u32(v,d+4));}
+          if(kind==='IDAT') idat=true;
+          if(kind==='eXIf') signal('exif','PNG eXIf chunk present');
+          if(kind==='iTXt'||kind==='tEXt'||kind==='zTXt'){
+            if(eq(b,d,'XML:com.adobe.xmp\0')&&n>='XML:com.adobe.xmp\0'.length) signal('xmp','PNG XMP text keyword present');
+            if(contains(b,d,Math.min(n,80),'Raw profile type iptc')) signal('iptc','PNG IPTC raw-profile keyword present');
+          }
+          if(kind==='caBX') signal('c2paContainer','PNG caBX chunk present (not verified)');
+          off=d+n+4;count++;
+          if(kind==='IEND'){if(n!==0) throw Error('Invalid PNG IEND');iend=true;break;}
+        }
+        if(!idat||!iend) throw Error('PNG missing IDAT or IEND');
+        if(off!==b.length) warn('Bytes remain after PNG IEND');
+      } else if (b.length>=2 && b[0]===255 && b[1]===216) {
+        r.format='JPEG'; let off=2,sos=false,eoi=false,jumbf=false;
+        const SOF=new Set([0xC0,0xC1,0xC2,0xC3,0xC5,0xC6,0xC7,0xC9,0xCA,0xCB,0xCD,0xCE,0xCF]);
+        while(off<b.length){
+          if(b[off++]!==255) throw Error('Invalid JPEG marker');
+          while(off<b.length&&b[off]===255) off++;
+          if(off>=b.length) throw Error('Truncated JPEG marker');
+          const marker=b[off++];
+          if(marker===0xD9){eoi=true;break;}
+          if(marker===0x00||marker===0xD8) throw Error('Unexpected JPEG marker');
+          if(marker===0x01||(marker>=0xD0&&marker<=0xD7)) continue;
+          if(off+2>b.length) throw Error('Truncated JPEG segment');
+          const len=u16(v,off),d=off+2,n=len-2;
+          if(len<2||off+len>b.length) throw Error('JPEG segment exceeds file bounds');
+          if(SOF.has(marker)) {
+            if(n<6) throw Error('Invalid JPEG SOF');
+            dimensions(u16(v,d+3),u16(v,d+1));
+          }
+          if(marker===0xE1 && n>=6 && eq(b,d,'Exif\0\0')) signal('exif','JPEG APP1 Exif header present');
+          if(marker===0xE1 && ['http://ns.adobe.com/xap/1.0/\0','http://ns.adobe.com/xmp/extension/\0'].some(s=>n>=s.length&&eq(b,d,s))) signal('xmp','JPEG APP1 XMP header present');
+          if(marker===0xED && n>=14 && eq(b,d,'Photoshop 3.0\0')){
+            // Adobe Photoshop resource blocks: 8BIM + ID 0x0404 denotes IPTC-NAA.
+            let a=d+14,end=d+n;
+            while(a+12<=end && eq(b,a,'8BIM')){
+              const id=u16(v,a+4),nameLen=b[a+6];const nameTotal=1+nameLen; const sizeAt=a+6+nameTotal+(nameTotal%2);
+              if(sizeAt+4>end) break;
+              const size=u32(v,sizeAt),next=sizeAt+4+size+(size%2);
+              if(next>end) break;
+              if(id===0x0404) signal('iptc','JPEG APP13 IPTC-NAA resource present');
+              a=next;
+            }
+          }
+          if(marker===0xEB&&n>=8&&eq(b,d,'JP')) {
+            jumbf=true;
+            if(contains(b,d,n,'c2pa')) signal('c2paContainer','JPEG APP11 JUMBF c2pa label candidate (not verified)');
+          }
+          off+=len;
+          if(marker===0xDA){sos=true;break;}
+        }
+        if(!sos) throw Error('JPEG missing Start of Scan');
+        // v0.1 does not parse entropy-coded data or later progressive scans.
+        // Ensure an EOI marker is at least present; this is not integrity validation.
+        for(let i=b.length-2;i>=off;i--) if(b[i]===255&&b[i+1]===217){eoi=true;if(i+2!==b.length) warn('Bytes remain after a JPEG EOI marker');break;}
+        if(!eoi) throw Error('JPEG missing End of Image');
+        if(jumbf&&!r.metadata.c2paContainer) warn('JPEG APP11 JUMBF present; not enough evidence to identify C2PA');
+      } else if(b.length>=12&&eq(b,0,'RIFF')&&eq(b,8,'WEBP')){
+        r.format='WEBP'; const end=u32(v,4,true)+8;
+        if(end<12||end>b.length) throw Error('Truncated or invalid WebP RIFF length');
+        if(end!==b.length) warn('Bytes remain after WebP RIFF container');
+        let off=12,canvas=false,imageData=false,animation=false;
+        while(off<end){
+          if(off+8>end) throw Error('Truncated WebP chunk header');
+          const kind=ascii(b,off,4),n=u32(v,off+4,true),d=off+8,next=d+n+(n%2);
+          if(next>end) throw Error('WebP chunk exceeds RIFF bounds');
+          if(kind==='VP8X') {
+            if(n!==10) throw Error('Invalid WebP VP8X');
+            dimensions(1+b[d+4]+(b[d+5]<<8)+(b[d+6]<<16),1+b[d+7]+(b[d+8]<<8)+(b[d+9]<<16));
+            canvas=true;
+            if(b[d]&2) animation=true;
+          }
+          if(kind==='VP8 '){
+            if(n<10||b[d]&1||b[d+3]!==0x9d||b[d+4]!==1||b[d+5]!==0x2a) throw Error('Invalid WebP VP8 frame header');
+            const w=u16(v,d+6,true)&0x3fff,h=u16(v,d+8,true)&0x3fff;
+            if(!canvas) dimensions(w,h);imageData=true;
+          }
+          if(kind==='VP8L'){
+            if(n<5||b[d]!==0x2f) throw Error('Invalid WebP VP8L frame header');
+            const bits=u32(v,d+1,true);if(!canvas) dimensions((bits&0x3fff)+1,((bits>>>14)&0x3fff)+1);
+            imageData=true;
+          }
+          if(kind==='ANMF'){if(n<16) throw Error('Invalid WebP ANMF header');imageData=true;}
+          if(kind==='EXIF') signal('exif','WebP EXIF chunk present');
+          if(kind==='XMP ') signal('xmp','WebP XMP chunk present');
+          if(kind==='C2PA') signal('c2paContainer','WebP C2PA chunk present (not verified)');
+          off=next;
+        }
+        if(!imageData) throw Error('WebP missing image/frame chunk');
+        if(animation) warn('Animated WebP: encoded canvas dimensions reported, not frame details');
+      } else throw Error('Unsupported image signature (supported: PNG, JPEG, WebP)');
+      if(r.width===null||r.height===null) throw Error('Missing encoded dimensions');
+    } catch(e){r.error=e.message;}
+    return r;
+  }
+  function gcd(a,b){while(b){[a,b]=[b,a%b];}return a;}
+  function assess(result, rawPolicy={}){
+    const p=parsePolicy(rawPolicy), issues=[];
+    if(result.error) issues.push(result.error);
+    else {
+      const ext=/\.([^.]+)$/.exec(result.name)?.[1].toLowerCase();
+      const extFmt={png:'PNG',jpg:'JPEG',jpeg:'JPEG',webp:'WEBP'}[ext];
+      if(extFmt!==result.format) issues.push('Filename extension does not match '+result.format+' signature');
+      if(!p.formats.includes(result.format)) issues.push('Format '+result.format+' is not allowed');
+      if(result.width<p.minWidth) issues.push('Width below '+p.minWidth+' px');
+      if(result.height<p.minHeight) issues.push('Height below '+p.minHeight+' px');
+      if(p.maxMiB>0&&result.bytes>p.maxMiB*1024*1024) issues.push('File exceeds '+p.maxMiB+' MiB');
+      if(p.ratio!=='any'){
+        const [w,h]=p.ratio.split(':').map(Number),expected=w/h,actual=result.width/result.height;
+        if(Math.abs(actual-expected)/expected*100>p.tolerance+1e-9) issues.push('Aspect ratio outside '+p.ratio+' ± '+p.tolerance+'%');
+      }
+    }
+    const g=result.width&&result.height?gcd(result.width,result.height):0;
+    return {...result,ratio:g?result.width/g+':'+result.height/g:null,issues,status:issues.length?'FAIL':result.warnings.length?'REVIEW':'PASS'};
+  }
+  function markDuplicates(results){
+    const groups=new Map();
+    for(const r of results) if(r.sha256){if(!groups.has(r.sha256))groups.set(r.sha256,[]);groups.get(r.sha256).push(r.name);}
+    return results.map(r=>({...r,duplicateCount:r.sha256?(groups.get(r.sha256)?.length||1):0}));
+  }
+  const COLUMNS=['name','format','width','height','ratio','bytes','status','sha256','duplicateCount','exif','xmp','iptc','c2paContainer','issues','warnings','signals'];
+  function csv(results){
+    const cell=x=>{
+      let s=x==null?'':Array.isArray(x)?x.join('; '):String(x);
+      if(/^[\x00-\x20]*[=+\-@]/.test(s)) s="'"+s;
+      return '"'+s.replace(/"/g,'""')+'"';
+    };
+    return [COLUMNS.join(','),...results.map(r=>COLUMNS.map(k=>cell(k in r.metadata?r.metadata[k]:r[k])).join(','))].join('\r\n')+'\r\n';
+  }
+  function report(results,policy){return {schemaVersion:1,toolVersion:VERSION,policy:parsePolicy(policy),results};}
+  return {VERSION,MAX_BYTES,FORMATS,DEFAULTS,parsePolicy,inspect,assess,markDuplicates,csv,report};
+});
+</script>
+<script>'use strict';
+(() => {
+  const A=window.AssetPreflight;
+  const el=id=>document.getElementById(id);
+  let policy=A.parsePolicy(), raw=[], evaluated=[], busy=false, token=0;
+  const txt=(tag,content,cls)=>{const e=document.createElement(tag);e.textContent=content;if(cls)e.className=cls;return e;};
+  const append=(e,...children)=>{e.append(...children);return e;};
+  const size=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KiB':(n/1048576).toFixed(2)+' MiB';
+  function readPolicy(){
+    const ratio=el('ratio').value==='custom'?el('custom-ratio').value.trim():el('ratio').value;
+    return A.parsePolicy({minWidth:Number(el('minWidth').value),minHeight:Number(el('minHeight').value),maxMiB:Number(el('maxMiB').value),ratio,tolerance:Number(el('tolerance').value),formats:[...document.querySelectorAll('.checks input:checked')].map(x=>x.value)});
+  }
+  function setBusy(state){busy=state;for(const id of ['choose-files','choose-folder','demo'])el(id).disabled=state;}
+  function render(){
+    evaluated=A.markDuplicates(raw.map(x=>A.assess(x,policy)));
+    el('metric-total').textContent=evaluated.length;
+    el('metric-pass').textContent=evaluated.filter(x=>x.status==='PASS').length;
+    el('metric-fail').textContent=evaluated.filter(x=>x.status==='FAIL').length;
+    el('metric-dup').textContent=evaluated.filter(x=>x.duplicateCount>1).length;
+    const f=el('filter').value;
+    const visible=evaluated.filter(x=>f==='all'||f==='duplicate'&&x.duplicateCount>1||x.status===f);
+    el('summary').textContent=visible.length+' of '+evaluated.length+' items';
+    for(const id of ['export-json','export-csv','clear'])el(id).disabled=!evaluated.length;
+    const rows=el('rows');rows.replaceChildren();
+    if(!visible.length){const td=txt('td',evaluated.length?'No assets match this filter.':'No assets yet. Add files or try the synthetic demo.','empty');td.colSpan=5;rows.append(append(document.createElement('tr'),td));return;}
+    for(const r of visible){
+      const tr=document.createElement('tr');const file=append(document.createElement('td'),txt('strong',r.name),txt('span',r.format||'Unsupported / damaged','filemeta'));
+      const dim=append(document.createElement('td'),txt('strong',r.width&&r.height?r.width+' × '+r.height:'—'),txt('span',r.ratio||'—','filemeta'));
+      const status=append(document.createElement('td'),txt('span',r.status,'status '+r.status));
+      if(r.duplicateCount>1)status.append(txt('span',r.duplicateCount+' identical files','dup'));
+      const details=document.createElement('details');details.append(txt('summary','Inspect'));
+      const list=document.createElement('ul');
+      for(const issue of r.issues)list.append(txt('li','Rule: '+issue));
+      for(const warning of r.warnings)list.append(txt('li','Review: '+warning));
+      for(const s of r.signals)list.append(txt('li',s));
+      if(!r.signals.length)list.append(txt('li','No supported explicit metadata markers observed.'));
+      if(r.sha256)list.append(txt('li','SHA-256: '+r.sha256));
+      details.append(list);
+      tr.append(file,dim,txt('td',size(r.bytes)),status,append(document.createElement('td'),details));rows.append(tr);
+    }
+  }
+  el('rules-form').addEventListener('submit',ev=>{ev.preventDefault();try{policy=readPolicy();el('policy-error').textContent='';render();}catch(e){el('policy-error').textContent=e.message;}});
+  el('ratio').addEventListener('change',()=>{el('custom-wrap').hidden=el('ratio').value!=='custom';});
+  el('reset-rules').addEventListener('click',()=>{el('rules-form').reset();el('custom-wrap').hidden=true;policy=A.parsePolicy();el('policy-error').textContent='';render();});
+  el('filter').addEventListener('change',render);
+  el('choose-files').addEventListener('click',()=>el('files').click());
+  el('choose-folder').addEventListener('click',()=>el('folder').click());
+  for(const id of ['files','folder'])el(id).addEventListener('change',ev=>{const files=[...ev.target.files];ev.target.value='';scan(files,id==='folder');});
+  const drop=el('drop');drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('drag');});drop.addEventListener('dragleave',()=>drop.classList.remove('drag'));drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('drag');scan([...e.dataTransfer.files],false);});
+  async function scan(files,folder=false){
+    if(busy)return;
+    if(folder)files=files.filter(f=>/\.(png|jpe?g|webp)$/i.test(f.name));
+    if(files.length===0){el('scan-status').textContent='No regular image files found. Try Choose folder or Choose files.';return;}
+    if(raw.length+files.length>500){el('scan-status').textContent='Maximum 500 files per batch. Clear the batch or select fewer files.';return;}
+    const current=++token;setBusy(true);
+    for(let i=0;i<files.length;i++){
+      if(current!==token)return;
+      const f=files[i],name=f.webkitRelativePath||f.name;
+      el('scan-status').textContent='Inspecting '+(i+1)+' of '+files.length+' — '+name;
+      try{
+        if(f.size>A.MAX_BYTES)throw Error('File exceeds 100 MiB safety limit');
+        const buffer=await f.arrayBuffer(),r=A.inspect(buffer,name);
+        let hash=null;
+        if(window.crypto?.subtle){try{hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',buffer))].map(x=>x.toString(16).padStart(2,'0')).join('');}catch{}}
+        if(!hash)r.warnings.push('SHA-256 unavailable; duplicate check skipped');
+        if(current!==token)return;
+        raw.push({...r,sha256:hash});
+      }catch(e){if(current!==token)return;raw.push({...A.inspect(new Uint8Array(),name),bytes:f.size,error:e.message,sha256:null});}
+      if(i%10===0)render();
+    }
+    if(current!==token)return;
+    setBusy(false);render();el('scan-status').textContent='Inspected '+files.length+' new file'+(files.length===1?'':'s')+' locally. '+raw.length+' total.';
+  }
+  el('clear').addEventListener('click',()=>{token++;setBusy(false);raw=[];render();el('scan-status').textContent='Batch cleared. Original files unchanged.';});
+  function download(name,content,mime){const url=URL.createObjectURL(new Blob([content],{type:mime}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
+  el('export-json').addEventListener('click',()=>download('asset-preflight.json',JSON.stringify(A.report(evaluated,policy),null,2),'application/json'));
+  el('export-csv').addEventListener('click',()=>download('asset-preflight.csv',A.csv(evaluated),'text/csv;charset=utf-8'));
+  el('demo').addEventListener('click',async()=>{
+    if(busy)return;
+    // Synthetic shapes, created entirely in the browser, no external media.
+    async function sample(w,h,colour){
+      const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+      x.fillStyle=colour;x.fillRect(0,0,w,h);x.fillStyle='#263927';x.fillRect(w*.15,h*.15,w*.7,h*.7);return new Promise(res=>c.toBlob(res,'image/png'));
+    }
+    const [large,small]=await Promise.all([sample(1080,1350,'#d6f667'),sample(680,680,'#edebe4')]);
+    await scan([new File([large],'synthetic-portrait.png',{type:'image/png'}),new File([large],'synthetic-portrait-copy.png',{type:'image/png'}),new File([small],'synthetic-square.png',{type:'image/png'}),new File(['not an image'],'synthetic-invalid.png',{type:'image/png'})]);
+  });
+  render();
+})();
+</script>
+</body>
+</html>
