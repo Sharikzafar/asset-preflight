@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "toolVersion": "0.1.0",
+  "policy": {
+    "minWidth": 0,
+    "minHeight": 0,
+    "maxMiB": 0,
+    "ratio": "any",
+    "tolerance": 1,
+    "formats": [
+      "PNG",
+      "JPEG",
+      "WEBP"
+    ]
+  },
+  "results": [
+    {
+      "name": "fixtures/lossless.webp",
+      "bytes": 58,
+      "format": "WEBP",
+      "width": 12,
+      "height": 8,
+      "metadata": {
+        "exif": false,
+        "xmp": false,
+        "iptc": false,
+        "c2paContainer": false
+      },
+      "signals": [],
+      "warnings": [],
+      "error": null,
+      "sha256": "f214d39ea5c94ecb9d3deb8f0cc8ca8cd6426b4db332cf460a6c787646960078",
+      "ratio": "3:2",
+      "issues": [],
+      "status": "PASS",
+      "duplicateCount": 1
+    },
+    {
+      "name": "fixtures/lossy.webp",
+      "bytes": 136,
+      "format": "WEBP",
+      "width": 12,
+      "height": 8,
+      "metadata": {
+        "exif": false,
+        "xmp": false,
+        "iptc": false,
+        "c2paContainer": false
+      },
+      "signals": [],
+      "warnings": [],
+      "error": null,
+      "sha256": "fb976dc6e107206d2c42b5cd4ee2dfe7a9db1a350e55d692b0e51f417e642ce7",
+      "ratio": "3:2",
+      "issues": [],
+      "status": "PASS",
+      "duplicateCount": 1
+    },
+    {
+      "name": "fixtures/progressive.jpg",
+      "bytes": 595,
+      "format": "JPEG",
+      "width": 12,
+      "height": 8,
+      "metadata": {
+        "exif": false,
+        "xmp": false,
+        "iptc": false,
+        "c2paContainer": false
+      },
+      "signals": [],
+      "warnings": [],
+      "error": null,
+      "sha256": "3ebf9c556f8a60e3779840213bf6545f54fccf4ab930a646fd8ec08344730869",
+      "ratio": "3:2",
+      "issues": [],
+      "status": "PASS",
+      "duplicateCount": 1
+    },
+    {
+      "name": "fixtures/seed.jpg",
+      "bytes": 720,
+      "format": "JPEG",
+      "width": 12,
+      "height": 8,
+      "metadata": {
+        "exif": false,
+        "xmp": false,
+        "iptc": false,
+        "c2paContainer": false
+      },
+      "signals": [],
+      "warnings": [],
+      "error": null,
+      "sha256": "89eaa08bbd2a9d3d06f47d3a9724e35eca4ca4bd2ad45ac5bb4de498d86edca3",
+      "ratio": "3:2",
+      "issues": [],
+      "status": "PASS",
+      "duplicateCount": 1
+    },
+    {
+      "name": "fixtures/seed.png",
+      "bytes": 98,
+      "format": "PNG",
+      "width": 12,
+      "height": 8,
+      "metadata": {
+        "exif": false,
+        "xmp": false,
+        "iptc": false,
+        "c2paContainer": false
+      },
+      "signals": [],
+      "warnings": [],
+      "error": null,
+      "sha256": "2ac67eaa2dcc8155b703f95df6de261b206f63183200675db4914d44385100b8",
+      "ratio": "3:2",
+      "issues": [],
+      "status": "PASS",
+      "duplicateCount": 1
+    }
+  ]
+}
