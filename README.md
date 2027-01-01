@@ -3,6 +3,13 @@
 
 Drag in exported assets, choose custom technical delivery requirements, and find files that need re-export before handoff. JSON and CSV reports support creative handoffs; a zero-dependency Node CLI supports automated developer checks. No account, servers, telemetry, API keys, or file modifications.
 
+## Quick start — v0.1.0 preview
+[Download Asset Preflight v0.1.0 ZIP](https://github.com/Sharikzafar/asset-preflight/releases/download/v0.1.0/Asset-Preflight-v0.1.0.zip) · [Release notes and checksum](https://github.com/Sharikzafar/asset-preflight/releases/tag/v0.1.0).
+
+Extract the ZIP and open `dist/Asset-Preflight.html` in a current desktop browser. No account or installation. Choose a folder of exports, enter your team's delivery requirements, and read the results. The HTML is standalone, so it can be carried offline.
+
+**Try the synthetic creative-handoff example:** [four sample PNGs and a step-by-step guide](docs/CREATIVE-HANDOFF.md). This checks a fictional 4:5 campaign brief (1080 × 1350 minimum, 15 MiB maximum, 1% ratio tolerance). Two images pass, including an exact duplicate; two fail because of size or aspect ratio. Duplicate count is advisory. Run `node cli.js --policy policy.example.json --json examples/creative-handoff > report.json` for the actual machine-readable result (exit 1 is expected). Node 18+ is only needed for the CLI. No packages need installing.
+
 ## Start offline
 Open `index.html` in a current desktop browser from the extracted folder (keep `core.js` and `ui.js` beside it). Or double-click `Asset-Preflight.html` in the build output; it is self-contained. Browse files, select a folder or drag multiple regular files. Adjust width/height, ratio tolerance, maximum MiB and allowed image formats. Reassessment happens locally after scanning. Report exports include names and hashes; treat them as private when sharing.
 
